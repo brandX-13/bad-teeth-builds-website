@@ -51,10 +51,20 @@ The four series cards link directly to their owner-supplied YouTube playlists.
 The main YouTube buttons and channel links retain:
 https://youtube.com/@brandx-design
 
-No episode titles, playlist IDs, sponsors, endorsements, prices or store links
-have been invented. The app is described as not publicly released. Merchandise
+No episode titles, playlist IDs, sponsors, endorsements or prices have been
+invented. The launch section below the hero links to the owner-confirmed listing:
+https://apps.apple.com/app/bad-teeth-builds/id6828955833
+It identifies a paid download; Apple displays current regional pricing. Merchandise
 is marked Coming Soon. Image and font resources load locally; YouTube receives
 navigation only when a visitor follows a channel or playlist link.
+
+The unmodified official black App Store badge is saved as assets/app-store-badge.svg
+from https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg
+SHA-256: a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f
+Badge guidance: https://developer.apple.com/app-store/marketing/guidelines/
+It displays at 60px high with 15px clear space and links to the exact listing.
+No app icon or screenshots were available in the website assets, so none were
+invented or copied from the mobile app repository. No Android store link is shown.
 
 privacy/index.html, support/index.html, CNAME and GitHub Pages configuration are
 unchanged. No mobile-app repository files are used.

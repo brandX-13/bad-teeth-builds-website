@@ -121,6 +121,17 @@ h2 { font-size: clamp(40px, 4.3vw, 64px); }
 .app-copy > p:not(.eyebrow) { max-width: 470px; color: var(--muted); }
 .app-copy .release-note { margin-top: 22px; padding-left: 16px; border-left: 3px solid #767676; font-size: 13px; }
 .app-copy .text-link { margin-top: 20px; }
+.app-launch { margin-block: 48px 0; padding: clamp(24px, 4vw, 52px); border: 1px solid var(--line); border-top: 4px solid var(--red); background: repeating-linear-gradient(169deg, transparent 0 34px, #ffffff03 35px, transparent 36px 96px), var(--charcoal); }
+.app-launch > * { min-width: 0; }
+.app-launch .app-copy h2 { margin-top: 0; font-size: clamp(40px, 4.3vw, 64px); overflow-wrap: anywhere; }
+.app-launch .app-availability { color: var(--white); font: bold 13px/1.6 "Courier New", monospace; letter-spacing: .08em; margin-bottom: 18px; }
+.app-download { margin-top: 24px; }
+.app-store-link { display: inline-block; padding: 15px; margin-left: -15px; vertical-align: top; }
+.app-store-link img { width: 179.496105px; height: 60px; max-width: none; }
+.app-download .app-price { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 360px; }
+.app-launch .app-copy .app-credit { margin-top: 20px; font-size: 11px; line-height: 1.6; }
+.app-launch .guide-feature > div { min-width: 0; }
+.app-launch .guide-feature h3 { overflow-wrap: anywhere; line-height: 1.15; }
 .status-label { display: inline-block; border: 1px solid #656565; padding: 5px 9px; font: 10px/1.6 "Courier New", monospace; letter-spacing: .08em; }
 .field-guide { border-top: 4px solid var(--red); background: #1a1b1c; }
 .guide-header { padding: 20px; }

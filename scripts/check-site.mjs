@@ -56,6 +56,9 @@ const seriesPlaylists = {
     "url": "https://www.youtube.com/playlist?list=PLdIEpr4_Ehpk"
   }
 };
+const appStoreURL = 'https://apps.apple.com/app/bad-teeth-builds/id6828955833';
+const badgeFile = 'assets/app-store-badge.svg';
+assert.equal(sha(fs.readFileSync(path.join(root, badgeFile))), 'a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f', 'Official Apple badge must remain unmodified');
 const channelURL = 'https://youtube.com/@brandx-design';
 const approvedYouTubeURLs = new Set([channelURL, ...Object.values(seriesPlaylists).map(series => series.url)]);
 const shareEmail = 'mailto:?subject=Bad%20Teeth%20Builds&amp;body=https%3A%2F%2Fbrandx-design.com%2F';
@@ -67,6 +70,7 @@ for (const href of links) {
   if (href.startsWith('mailto:')) { assert(href.startsWith('mailto:brandxtattoo@hotmail.com') || href === shareEmail); continue; }
   if (href === shareSMS) continue;
   if (href === shareFacebook) { facebookLinks++; continue; }
+  if (href === appStoreURL) continue;
   if (/^https?:/.test(href)) { assert(approvedYouTubeURLs.has(href), 'Unapproved external link ' + href); if (href === channelURL) channel++; else playlistLinks++; continue; }
   const file = path.resolve(root, decodeURIComponent(href));
   assert(file.startsWith(root + path.sep), 'Path escapes website');
@@ -86,13 +90,17 @@ assert.equal(playlistLinks, 4);
 assert.equal(channel, 5, 'Existing channel buttons/links must remain unchanged');
 assert(css.includes('.series-card > a::after { content: ""; position: absolute; inset: -3px -1px -1px;'), 'Series links must cover the whole card');
 const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0]);
-assert.equal(images.length, 25);
+assert.equal(images.length, 26);
 const imageFiles = [];
 for (const tag of images) {
   assert(/\balt="[^"]{20,}"/.test(tag), 'Missing descriptive image alternative');
   assert(/\bwidth="[1-9][0-9]*"/.test(tag) && /\bheight="[1-9][0-9]*"/.test(tag));
   assert(/\bdecoding="async"/.test(tag));
   const file = decodeURIComponent(tag.match(/\bsrc="([^"]+)"/)[1]);
+  if (file === badgeFile) {
+    assert(tag.includes('width="180" height="60"') && tag.includes('alt="Download on the App Store"'));
+    continue;
+  }
   assert(file in expected || portfolioByPath.has(file), 'Unverified image ' + file);
   if (portfolioByPath.has(file)) {
     const photo = portfolioByPath.get(file);
@@ -110,9 +118,20 @@ assert.deepEqual(imageFiles.filter(file => file in expected).sort(), [
 for (const filename of ['02_59_08 PM.jpg', '02_59_16 PM.jpg', '02_59_25 PM.jpg']) {
   assert(!decodeURIComponent(html).includes(filename), 'Removed full-motorcycle photo is still referenced: ' + filename);
 }
-assert.equal(images.filter(tag => /\bloading="lazy"/.test(tag)).length, 24);
+assert.equal(images.filter(tag => /\bloading="lazy"/.test(tag)).length, 25);
 assert(html.includes('href="privacy/"') && html.includes('href="support/"'));
-assert(html.includes('The app is not publicly released yet.'));
+const appSection = html.slice(html.indexOf('    <section class="section container app-section'), html.indexOf('    <section class="section container" id="videos"'));
+assert(appSection.includes('id="app-title">BAD TEETH<br><span class="red-text">BUILDS APP</span>'));
+assert(appSection.includes('NOW AVAILABLE ON THE APP STORE'));
+assert(appSection.includes('Paid download. View current pricing on the App Store. Pricing varies by country or region.'));
+assert(appSection.includes('without selecting a motorcycle'));
+assert.equal((appSection.match(/class="guide-feature"/g) || []).length, 4);
+for (const feature of ['UNIVERSAL DIAGNOSTIC CODE LOOKUP', 'MAINTENANCE &amp; SERVICE REFERENCES', 'TROUBLESHOOTING', 'MY GARAGE']) assert(appSection.includes(feature));
+assert.equal((html.match(/href="https:\/\/apps\.apple\.com\/app\/bad-teeth-builds\/id6828955833"/g) || []).length, 1);
+assert(appSection.includes('target="_blank" rel="noopener noreferrer"'));
+assert(!/IN DEVELOPMENT|not publicly released|PUBLIC RELEASE TO COME|Planned app features|\$\d|Google Play/i.test(appSection));
+assert(html.indexOf('id="top"') < html.indexOf('id="app"') && html.indexOf('id="app"') < html.indexOf('id="videos"'), 'App launch must follow the hero and precede Videos');
+assert(css.includes('.app-store-link { display: inline-block; padding: 15px;') && css.includes('height: 60px; max-width: none;'), 'Unaltered badge needs 60px height and quarter-height clear space');
 assert(html.includes('COMING SOON'));
 assert(/:focus-visible/.test(css) && /prefers-reduced-motion/.test(css) && /forced-colors/.test(css));
 assert(/@media \(max-width: 760px\)/.test(css) && /@media \(max-width: 430px\)/.test(css));
@@ -135,7 +154,7 @@ assert.equal(new Set(portfolio.projects.map(project => project.category)).size, 
 assert.equal(portfolioPhotos.length, 23);
 assert.equal(portfolioByPath.size, 23);
 assert.equal(new Set(portfolioPhotos.map(photo => photo.original)).size, 23);
-const garage = html.slice(html.indexOf('    <section class="garage-section'), html.indexOf('    <section class="section container app-section'));
+const garage = html.slice(html.indexOf('    <section class="garage-section'), html.indexOf('    <section class="container section opportunities'));
 assert.equal((garage.match(/class="portfolio-category"/g) || []).length, 3);
 assert.equal((garage.match(/class="fabrication-project"/g) || []).length, 7);
 assert.equal((garage.match(/class="project-gallery"/g) || []).length, 7);
