@@ -71,3 +71,29 @@ unchanged. No mobile-app repository files are used.
 
 Local implementation does not publish changes. Staging, commits, pushes and
 deployment require separate owner approval.
+
+## Terms of Service & EULA
+
+Public URL: https://brandx-design.com/terms/ (local preview:
+http://127.0.0.1:8080/terms/). The homepage footer links to this page alongside
+Privacy Policy and App Support. It reuses the website's shared styling with a
+separate responsive reading layout in styles/terms.css.
+
+The owner approved publication on December 21, 2026, which is the effective date.
+The page contains all 21 sections from the owner-supplied revised draft, with the
+approved publication edits below. A table of contents links to each section.
+
+Draft notices, unpublished placeholders and the noindex directive have been removed.
+Section 21 lists Beau Thomas Sutton, operating as Bad Teeth Builds, the existing
+support URL and public email, and directs users to the applicable marketplace's
+public developer contact information for additional details. No street address or
+telephone number is included.
+
+Section 16 explicitly preserves Apple's standard EULA unless a compliant custom
+EULA is separately adopted and supplied through App Store Connect. Website
+publication does not activate an Apple custom EULA. Its contact reference now
+matches Section 21. All other agreement provisions remain unchanged.
+
+Existing support URL: https://brandx-design.com/support/
+Public support email: brandxtattoo@hotmail.com, as listed on the existing support
+and privacy pages. No physical address has been added.

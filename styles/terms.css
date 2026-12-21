@@ -1,0 +1,39 @@
+/* Agreement layout; brand colors, typography and navigation come from site.css. */
+.terms-page .header-inner { flex-wrap: wrap; }
+.terms-page .main-nav { gap: 8px 24px; }
+.terms-reading { max-width: 780px; }
+.terms-intro { padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
+.terms-intro h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.12; overflow-wrap: anywhere; }
+.terms-intro h1 span { display: block; }
+.terms-subtitle { margin-top: 16px; color: var(--muted); }
+.terms-body { padding-block: 40px 64px; font-size: 17px; line-height: 1.8; }
+.terms-body h2 { margin-block: 32px 16px; padding-left: 14px; border-left: 3px solid var(--red); font: bold 24px/1.35 Arial, Helvetica, sans-serif; letter-spacing: normal; }
+.terms-body > h2:first-child { margin-top: 0; }
+.terms-body p, .terms-body li { color: #d1d1cb; }
+.terms-body a { overflow-wrap: anywhere; }
+.terms-body a:hover { color: white; }
+.terms-body li + li { margin-top: 8px; }
+.terms-body .text-link { margin-top: 32px; margin-right: 24px; }
+.terms-metadata { margin-block: 24px; padding: 20px 24px; border: 1px solid var(--line); background: var(--charcoal); }
+.terms-contents { margin-block: 32px 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.terms-contents ol { padding-left: 28px; }
+.terms-contents a { display: inline-block; padding-block: 6px; line-height: 1.6; }
+.terms-body section { margin-top: 40px; }
+.terms-end { margin-top: 32px; }
+.terms-main { scroll-margin-top: 120px; }
+.terms-page .footer-main { flex-wrap: wrap; }
+.terms-page .footer-main nav { gap: 5px 24px; }
+@media (max-width: 760px) {
+  .terms-intro { padding-block: 36px 30px; }
+  .terms-metadata { padding: 18px; }
+  .terms-body { padding-block: 30px 48px; font-size: 16px; }
+  .terms-body h2 { font-size: 22px; }
+}
+@media print {
+  .terms-page { color-scheme: light; background: white; color: black; }
+  .terms-page .utility-bar, .terms-page .site-header, .terms-page .site-footer, .terms-page .skip-link, .terms-body > .text-link { display: none; }
+  .terms-page .container { width: 100%; max-width: none; }
+  .terms-intro { background: none; color: black; }
+  .terms-page .red-text, .terms-page .eyebrow, .terms-subtitle, .terms-body p, .terms-body li { color: black; }
+  .terms-body h2 { break-after: avoid; }
+}
